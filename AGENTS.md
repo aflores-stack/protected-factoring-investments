@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- The Prestamype marketing page is implemented at `/` with local semantic design tokens and self-contained page sections; this keeps the branded layout cohesive while external account and help links continue to lead to the official site.
+- Original downloaded marketing images are stored through project-scoped asset pointers, while the generated protected-opportunity hero is bundled locally; this avoids runtime hotlinking and keeps the visual assets available in preview.
