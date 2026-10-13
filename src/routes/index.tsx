@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X, ShieldCheck, Coins, HandCoins, TrendingUp, BadgeCheck, MessageSquareText, ReceiptText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/protected-factoring-hero.png";
+import hero from "@/assets/protected-factoring-hero-transparent.png";
+import { comparison, protectedFactoring } from "@/lib/protected-factoring";
 import stepOne from "@/assets/step-one.png.asset.json";
-import stepTwo from "@/assets/step-two.png.asset.json";
 import stepThree from "@/assets/step-three.png.asset.json";
 import clientOne from "@/assets/client-one.png.asset.json";
 import clientTwo from "@/assets/client-two.png.asset.json";
@@ -18,24 +18,17 @@ const menu = [
   { title: "Inversiones", links: [["Invertir en préstamos", "/invertir-prestamos"], ["Invertir en factoring", "/invertir-factoring"], ["Gestora de Fondos Privados", "/gestora-de-fondos"]] },
   { title: "Ver más", links: [["Nosotros", "/nosotros"], ["Artículos", "/articulos"], ["Campañas vigentes", "/campanas"]] },
 ];
-const comparison = [
-  ["Monto mínimo", "S/100 o $25", "S/100 o $25"],
-  ["Rentabilidad", "Hasta 20% anual", "Hasta 10% anual"],
-  ["Plazos", "15 a 180 días", "15 a 180 días"],
-  ["Riesgo", "Medio", "Bajo"],
-  ["Respaldo", "Título valor está registrado en CAVALI", "Título valor está registrado en CAVALI y Prestamype garantiza el pago del 100% de tu capital más ganancia"],
-];
 const benefits = [
-  { title: "Rentabilidad", text: "Podrás ganar con retornos anuales estimados hasta 20%.", Icon: ShieldCheck },
+  { title: "Rentabilidad", text: `Podrás ganar con retornos anuales estimados hasta ${protectedFactoring.annualReturnPercent}%.`, Icon: ShieldCheck },
   { title: "Diversificación", text: "Rentabiliza tu dinero en empresas de distintas industrias, así podrás reducir el riesgo de tu portafolio.", Icon: Coins },
   { title: "Seguridad", text: "Prestamype es una Fintech con más de 10 años de experiencia y que trabaja de la mano con CAVALI.", Icon: HandCoins },
   { title: "Experiencia", text: "Prestamype se posiciona como fintech líder en Perú desde 2017, con 1600 millones de soles invertidos.", Icon: TrendingUp },
-  { title: "Respaldo", text: "Esta inversión cuenta con el respaldo de un título valor registrado en CAVALI.", Icon: BadgeCheck },
+  { title: "Respaldo", text: `Prestamype garantiza el pago del ${protectedFactoring.guaranteedCapitalPercent}% de tu capital más ganancia. Además, Esta inversión cuenta con el respaldo de un título valor registrado en CAVALI.`, Icon: BadgeCheck },
   { title: "Asesoría personalizada", text: "Si tienes dudas, un ejecutivo podrá ayudarte en el proceso de registro e inversión. Escríbenos al whatsapp,", Icon: MessageSquareText },
 ];
 const steps = [
   { image: stepOne.url, title: "1. Registro", text: "Regístrate y sube los documentos requeridos para la activación de tu perfil. ¡Es 100% online!" },
-  { image: stepTwo.url, title: "2. Oportunidades", text: "Revisa en línea las facturas disponibles e invierte en las de tu preferencia. El monto mínimo es de S/100 o $25." },
+  { image: null, title: "2. Identifica las oportunidades", text: `Revisa en línea las facturas con escudo verde e invierte en las de tu preferencia. El monto mínimo es de S/${protectedFactoring.minimumPen} o $${protectedFactoring.minimumUsd}.` },
   { image: stepThree.url, title: "3. Retorno", text: "Recibe el capital más la ganancia de tu inversión ¡Retira tu dinero o vuelve a invertir!" },
 ];
 const testimonials = [
@@ -45,6 +38,9 @@ const testimonials = [
 ];
 function Cta({ children = "Crea tu cuenta aquí", blue = false }: { children?: React.ReactNode; blue?: boolean }) {
   return <Button variant={blue ? "brandBlue" : "brand"} asChild><a href={register}>{children}{blue && <ChevronRight aria-hidden="true" />}</a></Button>;
+}
+function GreenShield() {
+  return <svg className="green-shield" viewBox="0 0 24 24" role="img" aria-label="Escudo verde de oportunidad protegida"><path className="green-shield-body" d="M12 1.5 3 5v6c0 5.2 3.6 9.5 9 11.5 5.4-2 9-6.3 9-11.5V5z" /><path className="green-shield-check" d="m7.5 11.5 3 3 6-6" /></svg>;
 }
 function Header() {
   return <header className="site-header">
@@ -79,10 +75,10 @@ export const Route = createFileRoute("/")({
 });
 function Landing() {
  return <><Header /><main>
-  <section className="hero-section"><div className="container-wide hero-inner"><div className="hero-copy"><h1><span>Oportunidades protegidas</span> factoring</h1><p>Invierte en facturas con el pago de capital e intereses garantizados al 100%.</p><Cta>Empieza a invertir</Cta></div><div className="hero-image-wrap"><img src={hero} alt="Escudo verde con check blanco que protege una inversión en facturas desde una plataforma móvil" width="1280" height="900" fetchPriority="high" className="hero-image" /></div></div></section>
-  <section className="comparison-section"><div className="container-wide comparison-layout"><div className="comparison-copy"><h2>¿Qué son las oportunidades protegidas?</h2><p>Son un tipo de oportunidad dentro del producto de inversión en factoring, en la que el capital invertido y los intereses generados quedan garantizados al 100% por Factoring Prestamype, sin importar si la empresa deudora termina pagando o no la factura que respalda la operación.</p><Cta>Invierte en factoring</Cta></div><div className="comparison-scroller"><table className="comparison-table"><thead><tr><th>Características</th><th>Oportunidad clásica</th><th>Oportunidad protegida</th></tr></thead><tbody>{comparison.map(([feature,classic,protectedValue]) => <tr key={feature}><th scope="row">{feature}</th><td>{classic}</td><td>{protectedValue}</td></tr>)}</tbody></table></div></div></section>
-  <section className="benefits-section"><div className="container-wide benefits-layout"><div className="benefits-intro"><h2>Beneficios de invertir en factoring con Prestamype</h2><Cta blue /></div><div className="benefits-grid">{benefits.map(({title,text,Icon}) => <article className="benefit" key={title}><div className="benefit-icon"><Icon size={25} strokeWidth={2.2} aria-hidden="true" /></div><div><h3>{title}</h3><p>{text} {title === "Asesoría personalizada" && <a href={whatsapp} target="_blank" rel="noopener noreferrer">aquí.</a>}</p></div></article>)}</div></div></section>
-  <section className="steps-section"><div className="container-wide"><h2>Pasos para comenzar a invertir en factoring</h2><div className="steps-grid">{steps.map(item => <article className="step" key={item.title}><div className="step-visual"><img src={item.image} alt="" loading="lazy" /></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><div className="center-cta"><Cta blue /></div></div></section>
+  <section className="hero-section"><div className="container-wide hero-inner"><div className="hero-copy"><h1><span>Oportunidades protegidas</span> factoring</h1><p>Invierte en facturas con el pago de capital e intereses garantizados al 100%.*</p><Cta>Empieza a invertir</Cta></div><div className="hero-image-wrap"><img src={hero} alt="Escudo verde con check blanco que protege una inversión en facturas desde una plataforma móvil" width="1280" height="900" fetchPriority="high" className="hero-image" /></div></div><div className="container-wide hero-disclaimer"><small>* Las oportunidades protegidas son exclusivas de Factoring Prestamype y se pueden identificar en nuestra plataforma mediante el escudo verde. <a href="https://drive.google.com/file/d/1MeFpEHR9wTxgfsr20qVKUihrdIK_1XBy/view" target="_blank" rel="noopener noreferrer">Aplican T&C</a>.</small></div></section>
+  <section className="comparison-section"><div className="container-wide comparison-layout"><div className="comparison-copy"><h2>¿Qué son las oportunidades protegidas?</h2><p>Son un tipo de oportunidad dentro del producto de inversión en factoring, en la que el capital invertido y los intereses generados quedan garantizados al 100% por Factoring Prestamype, sin importar si la empresa deudora termina pagando o no la factura que respalda la operación.</p><Cta>Invierte en factoring</Cta></div><div className="comparison-scroller"><table className="comparison-table"><thead><tr><th>Características</th><th>Alternativas de ahorro<span className="savings-caption">Cuentas de ahorro y/o depósitos a plazo fijo</span></th><th><span className="protected-heading"><GreenShield />Oportunidad protegida</span></th></tr></thead><tbody>{comparison.map(([feature,savings,protectedValue]) => <tr key={feature}><th scope="row">{feature}</th><td>{savings}</td><td>{protectedValue}</td></tr>)}</tbody></table></div></div></section>
+  <section className="benefits-section"><div className="container-wide benefits-layout"><div className="benefits-intro"><h2>Beneficios de invertir en oportunidades protegidas factoring con Prestamype</h2><Cta blue /></div><div className="benefits-grid">{benefits.map(({title,text,Icon}) => <article className="benefit" key={title}><div className="benefit-icon"><Icon size={25} strokeWidth={2.2} aria-hidden="true" /></div><div><h3>{title}</h3><p>{text} {title === "Asesoría personalizada" && <a href={whatsapp} target="_blank" rel="noopener noreferrer">aquí.</a>}</p></div></article>)}</div></div></section>
+  <section className="steps-section"><div className="container-wide"><h2>Pasos para comenzar a invertir en oportunidades protegidas factoring</h2><div className="steps-grid">{steps.map(item => <article className="step" key={item.title}><div className="step-visual">{item.image ? <img src={item.image} alt="" loading="lazy" /> : <GreenShield />}</div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><div className="center-cta"><Cta blue /></div></div></section>
   <section className="requirements-section"><div className="requirements-panel"><h2>Consideraciones a tener en cuenta</h2><div className="requirements-list">{["Las empresas deudoras y proveedoras pasan por un proceso de evaluación previo a la carga de sus operaciones en la plataforma.","El inversionista puede invertir de forma parcial o el total en las oportunidades de inversión.","Prestamype gestiona la anotación en cuenta de la factura a través de Cavali para registrar una obligación de pago y realizar la cobranza posteriormente."].map(text => <div className="requirement" key={text}><Check size={17} aria-hidden="true" /><p>{text}</p></div>)}</div><div className="requirements-bottom"><div><strong>¡No esperes más!</strong><p>Regístrate y comienza a invertir</p></div><Cta blue /></div></div></section>
   <TestimonialSection />
   <section className="contact-section container-wide"><div className="contact-item"><div className="contact-icon"><MessageSquareText aria-hidden="true" /></div><div><h3>¿Necesitas comunicarte con un ejecutivo?</h3><p>Conversa con un ejecutivo <a href="https://api.whatsapp.com/send?phone=51924605244&text=Hola%2C%20deseo%20mas%20informaci%C3%B3n%20sobre%20Inversiones%20Factoring" target="_blank" rel="noopener noreferrer">aquí</a></p></div></div><div className="contact-item"><div className="contact-icon"><ReceiptText aria-hidden="true" /></div><div><h3>También te puede interesar</h3><p>Invierte en préstamos con garantía hipotecaria <a href={`${site}/invertir-prestamos`}>aquí</a></p></div></div></section>

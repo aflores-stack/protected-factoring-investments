@@ -38,6 +38,16 @@ h1,h2,h3 { letter-spacing:0; }
 .hero-copy p { max-width:470px; line-height:1.55; font-size:21px; margin-bottom:26px; }
 .hero-image-wrap { height:100%; min-height:510px; position:relative; overflow:hidden; margin-right:calc((min(100vw - 48px,1110px) - 100vw)/2); }
 .hero-image { position:absolute; width:100%; height:100%; object-fit:cover; object-position:77% center; }
+.hero-disclaimer { padding-bottom:22px; color:var(--muted-foreground); }
+.hero-disclaimer small { display:block; font-size:11px; line-height:1.65; }
+.hero-disclaimer a { color:var(--primary-dark); text-decoration:underline; }
+.green-shield { width:25px; height:29px; flex:none; }
+.green-shield-body { fill:var(--primary); }
+.green-shield-check { fill:none; stroke:var(--primary-foreground); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.protected-heading { display:flex; align-items:center; gap:8px; }
+.comparison-table thead th:last-child { background:var(--secondary); color:var(--primary-dark); }
+.savings-caption { display:block; margin-top:5px; font-size:11px; font-weight:400; }
+.step-visual .green-shield { transform:rotate(-45deg) scale(1.45); width:61px; height:70px; }
 .comparison-section { padding:92px 0 105px; }
 .comparison-layout { display:grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:58px; }
 .comparison-copy h2 { font-size:34px; line-height:1.26; color:var(--foreground); margin-bottom:20px; }
@@ -46,7 +56,6 @@ h1,h2,h3 { letter-spacing:0; }
 .comparison-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; min-width:540px; }
 .comparison-table th,.comparison-table td { padding:17px 16px; vertical-align:top; line-height:1.5; }
 .comparison-table thead th { background:var(--muted); font-weight:700; }
-.comparison-table thead th:last-child { background:var(--primary); color:var(--primary-foreground); }
 .comparison-table tbody tr { border-top:1px solid var(--border); }
 .comparison-table tbody th { font-weight:600; width:27%; }
 .comparison-table tbody td:nth-child(2) { width:30%; color:var(--muted-foreground); }
