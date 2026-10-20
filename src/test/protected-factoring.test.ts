@@ -30,10 +30,10 @@ describe("Protected factoring investment rules", () => {
     expect(comparison.map(row => row[0])).toEqual(["Monto mínimo", "Rentabilidad", "Plazos", "Riesgo", "Respaldo"]);
   });
   it("marks only the protected backing with an asterisk", () => {
-    const respaldo = comparison.find(row => row[0] === "Respaldo")!;
-    expect(respaldo[1]).toBe("Fondo de Seguro de Depósitos (FSD)");
-    expect(respaldo[2]).toBe("Fondo de Seguro de Depósitos (FSD)");
-    expect(respaldo[3].endsWith("*")).toBe(true);
+    const respaldo = comparison.find(row => row[0] === "Respaldo");
+    expect(respaldo?.[1]).toBe("Fondo de Seguro de Depósitos (FSD)");
+    expect(respaldo?.[2]).toBe("Fondo de Seguro de Depósitos (FSD)");
+    expect(respaldo?.[3]?.endsWith("*")).toBe(true);
     expect(comparisonDisclaimer).toBe("El pago 100% garantizado solo es en oportunidades protegidas.");
   });
 });
