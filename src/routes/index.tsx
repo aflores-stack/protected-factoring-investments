@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X, ShieldCheck, Coins, HandCoins, TrendingUp, BadgeCheck, MessageSquareText, ReceiptText } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X, ShieldCheck, Coins, HandCoins, TrendingUp, BadgeCheck, MessageSquareText, ReceiptText, Landmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/protected-factoring-hero-transparent.png";
-import { comparison, protectedFactoring } from "@/lib/protected-factoring";
+import { comparison, comparisonDisclaimer, protectedFactoring } from "@/lib/protected-factoring";
 import stepOne from "@/assets/step-one.png.asset.json";
 import stepThree from "@/assets/step-three.png.asset.json";
 import clientOne from "@/assets/client-one.png.asset.json";
