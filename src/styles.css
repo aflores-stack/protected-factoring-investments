@@ -46,10 +46,12 @@ h1,h2,h3 { letter-spacing:0; }
 .green-shield-check { fill:none; stroke:var(--primary-foreground); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 .protected-heading { display:flex; align-items:center; gap:8px; }
 .comparison-table thead th:last-child { background:var(--secondary); color:var(--primary-dark); }
-.savings-caption { display:block; margin-top:5px; font-size:11px; font-weight:400; }
+.savings-heading { display:flex; align-items:center; gap:8px; }
+.bank-icon { flex:none; color:var(--primary); }
+.table-disclaimer { margin:10px 0 0; padding:0 3px; font-size:11px; line-height:1.6; color:var(--muted-foreground); }
 .step-visual .green-shield { transform:rotate(-45deg) scale(1.45); width:61px; height:70px; }
 .comparison-section { padding:92px 0 105px; }
-.comparison-layout { display:grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:58px; }
+.comparison-layout { display:grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); align-items:center; gap:44px; }
 .comparison-copy h2 { font-size:34px; line-height:1.26; color:var(--foreground); margin-bottom:20px; }
 .comparison-copy p { font-size:16px; line-height:1.75; color:var(--muted-foreground); margin-bottom:27px; }
 .comparison-scroller { overflow:auto; border:1px solid var(--border); border-radius:6px; box-shadow:0 16px 36px oklch(.28 .04 255 / .09); }
@@ -57,9 +59,9 @@ h1,h2,h3 { letter-spacing:0; }
 .comparison-table th,.comparison-table td { padding:17px 16px; vertical-align:top; line-height:1.5; }
 .comparison-table thead th { background:var(--muted); font-weight:700; }
 .comparison-table tbody tr { border-top:1px solid var(--border); }
-.comparison-table tbody th { font-weight:600; width:23%; }
-.comparison-table tbody td:nth-child(2) { width:47%; color:var(--muted-foreground); }
-.comparison-table tbody td:last-child { width:30%; background:var(--secondary); font-weight:500; }
+.comparison-table tbody th { font-weight:600; width:16%; }
+.comparison-table tbody td:nth-child(2),.comparison-table tbody td:nth-child(3) { width:22%; color:var(--muted-foreground); }
+.comparison-table tbody td:last-child { width:40%; background:var(--secondary); font-weight:500; }
 .benefits-section { padding:90px 0 80px; }
 .benefits-layout { display:grid; grid-template-columns: 30% 70%; gap:18px; }
 .benefits-intro h2 { font-size:26px; line-height:1.35; margin-bottom:19px; max-width:270px; }
