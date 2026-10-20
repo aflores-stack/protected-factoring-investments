@@ -54,8 +54,8 @@ h1,h2,h3 { letter-spacing:0; }
 .comparison-layout { display:grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); align-items:center; gap:44px; }
 .comparison-copy h2 { font-size:34px; line-height:1.26; color:var(--foreground); margin-bottom:20px; }
 .comparison-copy p { font-size:16px; line-height:1.75; color:var(--muted-foreground); margin-bottom:27px; }
-.comparison-scroller { overflow:auto; border:1px solid var(--border); border-radius:6px; box-shadow:0 16px 36px oklch(.28 .04 255 / .09); }
-.comparison-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; min-width:540px; }
+.comparison-table-wrap { box-shadow:0 16px 36px oklch(.28 .04 255 / .09); } .comparison-scroller { overflow:auto; border:1px solid var(--border); border-radius:6px 6px 0 0; }
+.comparison-table { width:100%; border-collapse:collapse; text-align:left; font-size:12.5px; min-width:660px; }
 .comparison-table th,.comparison-table td { padding:17px 16px; vertical-align:top; line-height:1.5; }
 .comparison-table thead th { background:var(--muted); font-weight:700; }
 .comparison-table tbody tr { border-top:1px solid var(--border); }
