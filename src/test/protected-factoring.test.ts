@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { protectedFactoring, savingsAlternatives } from "@/lib/protected-factoring";
+import { comparison, comparisonDisclaimer, fixedDeposits, protectedFactoring, savingsAccounts } from "@/lib/protected-factoring";
 
 describe("Protected factoring investment rules", () => {
   it("requires a minimum of S/100 or $25", () => {
@@ -16,11 +16,24 @@ describe("Protected factoring investment rules", () => {
   it("guarantees 100% of capital", () => {
     expect(protectedFactoring.guaranteedCapitalPercent).toBe(100);
   });
-  it("compares savings returns up to 5.6% annually", () => {
-    expect(savingsAlternatives.annualReturnPercent).toBe(5.6);
+  it("compares savings accounts from S/1 at up to 5.6% annually", () => {
+    expect(savingsAccounts.minimumPen).toBe(1);
+    expect(savingsAccounts.annualReturnPercent).toBe(5.6);
   });
-  it("compares fixed deposits from 30 to 360 days", () => {
-    expect(savingsAlternatives.minDepositTermDays).toBe(30);
-    expect(savingsAlternatives.maxDepositTermDays).toBe(360);
+  it("compares fixed deposits from S/500 at up to 5.5% annually for 360 days", () => {
+    expect(fixedDeposits.minimumPen).toBe(500);
+    expect(fixedDeposits.annualReturnPercent).toBe(5.5);
+    expect(fixedDeposits.termDays).toBe(360);
+  });
+  it("shows one savings, one deposit and one protected value per row", () => {
+    expect(comparison.every(row => row.length === 4)).toBe(true);
+    expect(comparison.map(row => row[0])).toEqual(["Monto mínimo", "Rentabilidad", "Plazos", "Riesgo", "Respaldo"]);
+  });
+  it("marks only the protected backing with an asterisk", () => {
+    const respaldo = comparison.find(row => row[0] === "Respaldo");
+    expect(respaldo?.[1]).toBe("Fondo de Seguro de Depósitos (FSD)");
+    expect(respaldo?.[2]).toBe("Fondo de Seguro de Depósitos (FSD)");
+    expect(respaldo?.[3]?.endsWith("*")).toBe(true);
+    expect(comparisonDisclaimer).toBe("El pago 100% garantizado solo es en oportunidades protegidas.");
   });
 });
