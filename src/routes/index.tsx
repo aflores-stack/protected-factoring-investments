@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Landmark, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SocialIcon, type SocialName } from "@/components/social-icons";
-import { comparison, comparisonDisclaimer, protectedFactoring } from "@/lib/protected-factoring";
+import { protectedFactoring, standardFactoring } from "@/lib/protected-factoring";
 import stepOne from "@/assets/step-one.png.asset.json";
 import stepThree from "@/assets/step-three.png.asset.json";
 import clientOne from "@/assets/client-one.png.asset.json";
@@ -28,7 +28,7 @@ const menu = [
 ];
 
 const benefits = [
-  { title: "Rentabilidad", text: `Podrás ganar con retornos anuales estimados hasta ${protectedFactoring.annualReturnPercent}%.`, icon: iconShield.url },
+  { title: "Rentabilidad", text: `Retornos anuales estimados de hasta ${standardFactoring.annualReturnPercent}% en oportunidades estándar y de hasta ${protectedFactoring.annualReturnPercent}% en las protegidas.`, icon: iconShield.url },
   { title: "Diversificación", text: "Rentabiliza tu dinero en empresas de distintas industrias, así podrás reducir el riesgo de tu portafolio.", icon: iconBagStats.url },
   { title: "Seguridad", text: "Prestamype es una Fintech con más de 10 años de experiencia y que trabaja de la mano con CAVALI.", icon: iconHandCoin.url },
   { title: "Experiencia", text: "Prestamype se posiciona como fintech líder en Perú desde 2017, con 1600 millones de soles invertidos.", icon: iconBagTime.url },
@@ -43,9 +43,9 @@ const steps = [
 ];
 
 const considerations = [
-  "Las empresas deudoras y proveedoras pasan por un proceso de evaluación previo a la carga de sus operaciones en la plataforma.",
-  "El inversionista puede invertir de forma parcial o el total en las oportunidades de inversión.",
-  "Prestamype gestiona la anotación en cuenta de la factura a través de Cavali para registrar una obligación de pago y realizar la cobranza posteriormente.",
+  "Evaluamos a las empresas antes de publicar sus facturas, registramos cada factura en CAVALI y gestionamos la cobranza. Aun así, en las oportunidades estándar tu retorno depende de que la empresa pague: el pago podría retrasarse o, en algunos casos, no completarse.",
+  "Las oportunidades con escudo verde tienen el pago de capital e intereses garantizado por Factoring Prestamype. Esta garantía no está cubierta por el FSD.",
+  "Tu dinero se mantiene invertido hasta que se paga la factura. Puedes invertir de forma parcial o total en cada oportunidad, y repartir tu inversión entre varias facturas te ayuda a cuidar tu dinero.",
 ];
 
 const testimonials = [
@@ -202,9 +202,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Oportunidades protegidas factoring | Prestamype" },
-      { name: "description", content: "Invierte en oportunidades protegidas de factoring con capital e intereses garantizados al 100% por Factoring Prestamype." },
+      { name: "description", content: "Invierte en factoring con Prestamype y financia facturas de empresas que operan en Perú. Retornos estimados de hasta 20% anual en oportunidades estándar y 10% en las protegidas." },
       { property: "og:title", content: "Oportunidades protegidas factoring | Prestamype" },
-      { property: "og:description", content: "Invierte en facturas con el pago de capital e intereses garantizados al 100%." },
+      { property: "og:description", content: "Financia facturas de empresas que operan en Perú y obtén retornos estimados de hasta 20% anual en oportunidades estándar y 10% en las protegidas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -220,50 +220,36 @@ function Landing() {
         <section className="hero-section">
           <div className="container-wide hero-inner">
             <div className="hero-copy">
-              <h1><span>Oportunidades protegidas</span> factoring</h1>
-              <p>Invierte en facturas con el pago de capital e intereses garantizados al 100%.*</p>
+              <h1><span>Invierte en factoring</span> con nuestras oportunidades protegidas y haz crecer tu dinero</h1>
+              <p>Financia facturas de empresas que operan en Perú y obtén retornos estimados de hasta 10% anual.</p>
               <GreenCta size="hero">Empieza a invertir</GreenCta>
             </div>
             {/* Reserved for the hero image, which will be supplied separately. */}
             <div className="hero-image-space" aria-hidden="true" />
             <p className="hero-disclaimer">
-              * Las oportunidades protegidas son exclusivas de Factoring Prestamype y se pueden identificar en nuestra plataforma mediante el escudo verde.{" "}
+              Las oportunidades protegidas son exclusivas de Factoring Prestamype y se pueden identificar en nuestra plataforma mediante el escudo verde.{" "}
               <a href={termsUrl} target="_blank" rel="noopener noreferrer">Aplican T&C</a>.
             </p>
           </div>
         </section>
 
         <section className="comparison-section">
-          <div className="container-wide comparison-layout">
+          <div className="container-wide">
             <div className="comparison-copy">
-              <h2>¿Qué son las oportunidades protegidas?</h2>
-              <p>Son un tipo de oportunidad dentro del producto de inversión en factoring, en la que el capital invertido y los intereses generados quedan garantizados al 100% por Factoring Prestamype, sin importar si la empresa deudora termina pagando o no la factura que respalda la operación.</p>
-              <GreenCta size="md">Invierte en factoring</GreenCta>
-            </div>
-            <div className="comparison-table-wrap">
-              <div className="comparison-scroller">
-                <table className="comparison-table">
-                  <thead>
-                    <tr>
-                      <th>Características</th>
-                      <th><span className="savings-heading"><BankIcon />Cuentas de ahorro</span></th>
-                      <th><span className="savings-heading"><BankIcon />Depósitos a plazo fijo</span></th>
-                      <th><span className="protected-heading"><GreenShield />Oportunidad protegida</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map(([feature, savings, deposit, protectedValue]) => (
-                      <tr key={feature}>
-                        <th scope="row">{feature}</th>
-                        <td data-label="Cuentas de ahorro">{savings}</td>
-                        <td data-label="Depósitos a plazo fijo">{deposit}</td>
-                        <td className="is-protected" data-label="Oportunidad protegida">{protectedValue}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <h2>¿Cómo funciona invertir en factoring?</h2>
+              <p>Las empresas venden sus facturas por cobrar para tener liquidez hoy. Tú financias esas facturas y, cuando la empresa pagadora las paga, recibes tu capital más una ganancia.</p>
+              <p className="opportunity-intro">En Prestamype puedes invertir de dos formas:</p>
+              <div className="opportunity-types">
+                <article className="opportunity-card">
+                  <h3>Oportunidades estándar</h3>
+                  <p>Mayor retorno estimado. Tu ganancia depende de que la empresa pague.</p>
+                </article>
+                <article className="opportunity-card opportunity-card--protected">
+                  <h3><GreenShield />Oportunidades protegidas</h3>
+                  <p>Si la empresa no paga, Factoring Prestamype te paga el 100% de tu capital e intereses.</p>
+                </article>
               </div>
-              <p className="table-disclaimer">{comparisonDisclaimer}</p>
+              <GreenCta size="md">Invierte en factoring</GreenCta>
             </div>
           </div>
         </section>
