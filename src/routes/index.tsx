@@ -90,10 +90,6 @@ function GreenShield() {
   );
 }
 
-function BankIcon() {
-  return <Landmark size={22} strokeWidth={2} aria-hidden="true" className="bank-icon" />;
-}
-
 function QuoteMark() {
   return (
     <svg className="quote-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
